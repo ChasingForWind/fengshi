@@ -78,7 +78,10 @@ Page({
     const tasks = store.list()
     const news = tasks.filter((t) => !t.scheduled)
     if (!news.length) {
-      wx.showToast({ title: '没有新增任务可排', icon: 'none' })
+      const tip = tasks.length
+        ? '没有新增任务：进过浏览页会默认排期。请再录一条新任务，或清空后重试'
+        : '请先录入任务'
+      wx.showToast({ title: tip, icon: 'none', duration: 3500 })
       return
     }
     wx.showLoading({ title: 'AI 规划中' })
@@ -90,7 +93,12 @@ Page({
       this.refresh()
     } catch (e) {
       wx.hideLoading()
-      wx.showToast({ title: '规划失败，请重试', icon: 'none' })
+      const msg =
+        (e && (e.message || e.errMsg)) ||
+        (typeof e === 'string' ? e : '') ||
+        '规划失败，请重试'
+      console.error('[AI计划失败]', e)
+      wx.showToast({ title: String(msg).slice(0, 40), icon: 'none', duration: 3500 })
     }
   },
 
