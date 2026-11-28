@@ -10,6 +10,24 @@
 
 ## 后端（Java）
 
+### 服务器一键部署（推荐）
+
+```bash
+git clone git@github.com:ChasingForWind/fengshi.git
+cd fengshi
+chmod +x server/deploy.sh server/stop.sh
+cp server/.env.example server/.env
+# 编辑 server/.env，填入 FENGSHI_DEEPSEEK_API_KEY
+
+./server/deploy.sh          # 编译 + 后台启动
+# ./server/stop.sh          # 停止
+# tail -f server/target/fengshi-plan.log
+```
+
+依赖：JDK 17+、Maven 3.8+。脚本会打包 jar、释放旧进程、后台启动并探测 `POST /api/v1/plan`。
+
+### 本机开发
+
 ```bash
 cd server
 # Windows PowerShell
