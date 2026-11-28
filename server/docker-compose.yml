@@ -6,11 +6,9 @@ services:
     restart: unless-stopped
     ports:
       - "${SERVER_PORT:-8080}:8080"
+    # 只从 server/.env 注入，避免 environment 里空变量覆盖掉 Key
     env_file:
       - .env
-    environment:
-      FENGSHI_DEEPSEEK_API_KEY: ${FENGSHI_DEEPSEEK_API_KEY:-}
-      SERVER_PORT: "8080"
     healthcheck:
       test:
         [
