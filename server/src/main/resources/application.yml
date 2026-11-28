@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+fengshi:
+  deepseek:
+    # 推荐用环境变量覆盖：FENGSHI_DEEPSEEK_API_KEY
+    api-key: ${FENGSHI_DEEPSEEK_API_KEY:}
+    base-url: https://api.deepseek.com
+    model: deepseek-chat
+    timeout-seconds: 45
+
+logging:
+  level:
+    root: INFO
+    com.fengshi: INFO
+
+spring:
+  application:
+    name: fengshi-plan

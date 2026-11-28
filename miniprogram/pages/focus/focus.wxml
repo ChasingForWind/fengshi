@@ -1,0 +1,49 @@
+<view class="focus-page">
+  <!-- 大块进行中：顶栏微任务 -->
+  <view class="micro-bar" wx:if="{{mode==='block'}}">
+    <view class="micro-label">微任务（可随时开始）</view>
+    <view class="micro-row" wx:for="{{microTodos}}" wx:key="id">
+      <view class="micro-name">{{item.title}} · {{item.durationMin}}′</view>
+      <button class="mini" size="mini" data-id="{{item.id}}" bindtap="onStartMicro">开始</button>
+    </view>
+    <view wx:if="{{!microTodos.length}}" class="micro-empty">暂无未完成微任务</view>
+  </view>
+
+  <!-- 大块主计时（叠加时也显示未暂停） -->
+  <view class="block-area" wx:if="{{mode==='block' || (mode==='micro' && block)}}">
+    <view class="live-strip" wx:if="{{overlayMicro}}">
+      <view>
+        <view class="live-label">大块进行中 · 未暂停</view>
+        <view class="live-title">{{block.title}}</view>
+      </view>
+      <view class="live-time">{{blockDisplay}}</view>
+    </view>
+
+    <view class="center" wx:if="{{!overlayMicro}}">
+      <view class="kind">大块任务</view>
+      <view class="task-title">{{block.title}}</view>
+      <view class="clock">{{blockDisplay}}</view>
+      <view class="clock-hint">整屏淡绿倒计时</view>
+      <button class="btn btn-ghost done-btn" bindtap="onCompleteBlock">完成</button>
+    </view>
+  </view>
+
+  <!-- 独立微任务 -->
+  <view class="center solo-micro" wx:if="{{mode==='micro' && !block}}">
+    <view class="kind">微任务</view>
+    <view class="task-title">{{micro.title}}</view>
+    <view class="clock micro-clock">{{microDisplay}}</view>
+    <button class="btn btn-ghost done-btn" bindtap="onCompleteMicro">完成</button>
+  </view>
+
+  <!-- 叠加弹层 -->
+  <view class="overlay" wx:if="{{overlayMicro}}">
+    <view class="overlay-card">
+      <view class="kind">微任务计时（叠加）</view>
+      <view class="task-title">{{overlayMicro.title}}</view>
+      <view class="clock micro-clock">{{microDisplay}}</view>
+      <button class="btn btn-outline done-btn" bindtap="onCompleteMicro">完成</button>
+      <view class="overlay-hint">完成微任务只关弹层 · 大块从未停过</view>
+    </view>
+  </view>
+</view>

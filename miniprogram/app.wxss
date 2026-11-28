@@ -1,0 +1,39 @@
+page {
+  --green-soft: #eaf5ef;
+  --green-mid: #b7d8c4;
+  --green-btn: #6fa887;
+  --green-text: #2f4f3e;
+  --green-muted: #6b8575;
+  --green-border: #cfe3d6;
+  --bg: #eef6f1;
+  background: var(--bg);
+  color: var(--green-text);
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: var(--green-btn);
+  color: #fff;
+  border-radius: 999rpx;
+  padding: 20rpx 40rpx;
+  text-align: center;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--green-text);
+  border: 1px solid rgba(47, 79, 62, 0.3);
+  border-radius: 999rpx;
+  padding: 20rpx 40rpx;
+  text-align: center;
+}
+
+.card {
+  background: #f7fbf8;
+  border: 1px solid var(--green-border);
+  border-radius: 24rpx;
+  padding: 28rpx;
+}

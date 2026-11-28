@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="head">
+    <view class="h-title">今日时间轴</view>
+    <view class="h-sub">可拖拽调序 · 可删除 · 大块/微任务均可开始</view>
+  </view>
+
+  <view wx:if="{{!tasks.length}}" class="empty">还没有任务，回首页录入吧</view>
+
+  <view
+    class="item {{item.type}} {{item.status==='done'?'done':''}}"
+    wx:for="{{tasks}}"
+    wx:key="id"
+  >
+    <view class="time">{{item.startAt}}<br/>{{item.endAt}}</view>
+    <view class="body">
+      <view class="tag">{{item.type==='block'?'大块任务':'微任务'}}</view>
+      <view class="name">{{item.title}}</view>
+      <view class="meta">{{item.durationMin}} 分钟 · {{item.status==='done'?'已完成':(item.status==='doing'?'进行中':'待开始')}}</view>
+      <view class="ops">
+        <button
+          class="mini-btn"
+          size="mini"
+          disabled="{{item.status==='done'}}"
+          data-id="{{item.id}}"
+          bindtap="onStart"
+        >开始</button>
+        <button class="mini-btn ghost" size="mini" data-id="{{item.id}}" bindtap="onDelete">删除</button>
+        <button class="mini-btn ghost" size="mini" disabled="{{index===0}}" data-id="{{item.id}}" data-dir="up" bindtap="onMove">上移</button>
+        <button class="mini-btn ghost" size="mini" disabled="{{index===tasks.length-1}}" data-id="{{item.id}}" data-dir="down" bindtap="onMove">下移</button>
+      </view>
+    </view>
+  </view>
+</view>

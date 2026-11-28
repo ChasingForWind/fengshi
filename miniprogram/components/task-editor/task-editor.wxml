@@ -1,0 +1,21 @@
+<view class="mask" wx:if="{{show}}" catchtouchmove="noop">
+  <view class="sheet">
+    <view class="sheet-title">任务录入</view>
+
+    <view class="label">任务类型</view>
+    <view class="type-row">
+      <view class="type-item {{type==='block'?'on':''}}" data-type="block" bindtap="onType">大块任务</view>
+      <view class="type-item {{type==='micro'?'on':''}}" data-type="micro" bindtap="onType">微任务</view>
+    </view>
+
+    <view class="label">任务名称</view>
+    <input class="input" placeholder="例如：写需求文档" value="{{title}}" bindinput="onTitle" />
+
+    <view class="label">任务时长（分钟）</view>
+    <input class="input" type="number" value="{{durationMin}}" bindinput="onDuration" />
+    <view class="tip" wx:if="{{type==='micro'}}">默认 8，可手动修改</view>
+
+    <button class="btn btn-primary save" bindtap="onSave">保存任务</button>
+    <button class="btn btn-outline cancel" bindtap="onClose">取消</button>
+  </view>
+</view>

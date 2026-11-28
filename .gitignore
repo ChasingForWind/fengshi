@@ -1,0 +1,23 @@
+# Java / Maven
+server/target/
+server/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.iml
+.idea/
+*.ipr
+*.iws
+
+# Local secrets
+server/src/main/resources/application-local.yml
+.env
+.env.*
+
+# WeChat / OS
+project.private.config.json
+.DS_Store
+Thumbs.db
+
+# Local brainstorm companion artifacts
+.superpowers/

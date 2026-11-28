@@ -1,0 +1,130 @@
+.page {
+  padding: 48rpx 40rpx;
+  min-height: 100vh;
+}
+
+.hero {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--green-text);
+}
+
+.sub {
+  margin-top: 8rpx;
+  color: var(--green-muted);
+  font-size: 24rpx;
+}
+
+.action {
+  background: #eaf5ef;
+  border: 1px solid var(--green-border);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-primary {
+  background: var(--green-btn);
+  border-color: var(--green-btn);
+  color: #fff;
+}
+
+.action-primary .action-title,
+.action-primary .action-desc {
+  color: #fff;
+}
+
+.action-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--green-text);
+}
+
+.action-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--green-muted);
+}
+
+.hint {
+  margin-top: 48rpx;
+  text-align: center;
+  color: #8aa394;
+  font-size: 22rpx;
+}
+
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 79, 62, 0.35);
+  z-index: 10;
+}
+
+.sheet {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  top: 18%;
+  background: #f7fbf8;
+  border: 1px solid var(--green-border);
+  border-radius: 28rpx;
+  padding: 36rpx;
+  z-index: 11;
+  box-shadow: 0 24rpx 64rpx rgba(45, 90, 60, 0.2);
+}
+
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 24rpx;
+}
+
+.label {
+  font-size: 22rpx;
+  color: var(--green-muted);
+  margin: 16rpx 0 10rpx;
+}
+
+.type-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.type {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 16rpx;
+  background: #eaf5ef;
+  border: 1px solid var(--green-border);
+  color: #5f7a6a;
+  font-size: 24rpx;
+}
+
+.type.on {
+  background: var(--green-btn);
+  border-color: var(--green-btn);
+  color: #fff;
+  font-weight: 600;
+}
+
+.input {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+}
+
+.tip {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: var(--green-muted);
+}
+
+.save {
+  margin-top: 32rpx;
+}

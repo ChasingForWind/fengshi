@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/browse/browse",
+    "pages/focus/focus"
+  ],
+  "window": {
+    "navigationBarTitleText": "缝时",
+    "navigationBarBackgroundColor": "#EAF5EF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#EEF6F1",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
