@@ -1,7 +1,7 @@
 /**
- * 后端地址（Docker 部署）
- * 开发者工具请勾选：不校验合法域名
+ * 正式域名（HTTPS）
+ * 公众平台需配置 request 合法域名：https://www.liuchang.cloud
  */
 module.exports = {
-  AI_BASE_URL: 'http://8.210.11.223:8080'
+  AI_BASE_URL: 'https://www.liuchang.cloud'
 }
