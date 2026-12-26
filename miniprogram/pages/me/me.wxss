@@ -1,0 +1,79 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #9dbaf7;
+  color: #ffffff;
+  text-align: center;
+  line-height: 96rpx;
+  font-weight: 700;
+}
+
+.name {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: 6rpx;
+  color: #6b7a90;
+  font-size: 22rpx;
+}
+
+.stats {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #3e7be8;
+}
+
+.label {
+  margin-top: 8rpx;
+  color: #6b7a90;
+  font-size: 22rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.row-title {
+  font-weight: 600;
+}
+
+.pref {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.chip {
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  background: #f4f7fc;
+  color: #6b7a90;
+}
+
+.chip.on {
+  background: #111111;
+  color: #ffffff;
+}

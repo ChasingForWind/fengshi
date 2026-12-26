@@ -1,0 +1,18 @@
+<view class="page" wx:if="{{event}}">
+  <view class="clock">{{clock}}</view>
+  <view class="sub">{{event.title}} · {{event.durationMin}} 分钟</view>
+
+  <view class="card task {{item.done?'done':''}}" wx:for="{{tasks}}" wx:key="id">
+    <view class="check {{item.done?'on':''}}" data-id="{{item.id}}" bindtap="onToggle"></view>
+    <view class="name">{{item.title}}</view>
+    <view class="min">{{item.minutes}} 分钟</view>
+  </view>
+
+  <view class="card summary" wx:if="{{ended}}">
+    <view>本段结束</view>
+    <view class="sub">完成微任务 {{doneCount}} / {{tasks.length}}</view>
+    <button class="btn-primary" bindtap="onBack">返回时间表</button>
+  </view>
+
+  <button class="btn-ghost end" wx:if="{{!ended}}" bindtap="onEarlyEnd">提前结束</button>
+</view>

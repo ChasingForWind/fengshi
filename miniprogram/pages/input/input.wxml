@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="hero">
+    <view class="brand">记录一件事</view>
+    <picker mode="date" value="{{date}}" bindchange="onDate">
+      <view class="date">{{dateLabel}}</view>
+    </picker>
+  </view>
+
+  <view class="card block">
+    <input class="title-input" placeholder="想做点什么？" value="{{form.title}}" bindinput="onTitle" />
+
+    <view class="kind-row">
+      <view
+        class="kind {{form.kind===item.kind?'on':''}}"
+        wx:for="{{kinds}}"
+        wx:key="kind"
+        data-kind="{{item.kind}}"
+        bindtap="onKind"
+      >{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{form.kind==='A' || form.kind==='rest'}}">
+      <view class="label">开始</view>
+      <picker mode="time" value="{{form.startAt}}" bindchange="onStart">
+        <view class="picker">{{form.startAt}}</view>
+      </picker>
+      <view class="label">结束</view>
+      <picker mode="time" value="{{form.endAt}}" bindchange="onEnd">
+        <view class="picker">{{form.endAt}}</view>
+      </picker>
+      <view class="fixed" wx:if="{{form.kind==='A'}}" bindtap="onFixed">
+        <view class="box {{form.fixed?'on':''}}"></view>
+        <text>固定占用，例如会议或上课</text>
+      </view>
+    </view>
+
+    <view wx:if="{{form.kind==='B'}}">
+      <view class="label">截止日期</view>
+      <picker mode="date" value="{{form.ddl}}" bindchange="onDdl">
+        <view class="picker">{{form.ddl || '选择日期'}}</view>
+      </picker>
+      <view class="label">单次投入（分钟）</view>
+      <input class="picker" type="number" value="{{form.sessionMin}}" bindinput="onSession" />
+    </view>
+
+    <view wx:if="{{form.kind==='C'}}">
+      <view class="label">空档时长（分钟）</view>
+      <input class="picker" type="number" value="{{form.durationMin}}" bindinput="onDuration" />
+      <view class="tip">3 到 15 分钟</view>
+    </view>
+  </view>
+
+  <button class="btn-primary save" bindtap="onSave">保存</button>
+</view>

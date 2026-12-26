@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="head">
+    <view class="title">时间表</view>
+    <view class="sub">{{dateLabel}}</view>
+  </view>
+
+  <scroll-view class="days" scroll-x>
+    <view
+      class="day {{item.on?'on':''}} {{item.today?'today':''}}"
+      wx:for="{{days}}"
+      wx:key="value"
+      data-date="{{item.value}}"
+      bindtap="onPickDay"
+    >
+      <view class="week">{{item.week}}</view>
+      <view class="num">{{item.day}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="empty card" wx:if="{{empty}}">
+    <view>今天还没有安排</view>
+    <view class="muted">去录入页记一件事</view>
+  </view>
+
+  <view
+    class="item card tone-{{item.tone}} {{item.done?'done':''}}"
+    wx:for="{{axis}}"
+    wx:key="id"
+  >
+    <view class="row">
+      <view class="check {{item.done?'on':''}}" wx:if="{{!item.fixed}}" data-id="{{item.id}}" bindtap="onToggle"></view>
+      <view class="clock" wx:else>时</view>
+      <view class="body">
+        <view class="name">{{item.title}}</view>
+        <view class="meta">{{item.meta}}</view>
+      </view>
+      <view class="tag">{{item.label}}</view>
+    </view>
+    <view class="del" data-id="{{item.id}}" bindtap="onDelete">删除</view>
+  </view>
+
+  <view class="section" wx:if="{{shorts.length}}">短时</view>
+  <view
+    class="item card tone-C indent {{item.done?'done':''}}"
+    wx:for="{{shorts}}"
+    wx:key="id"
+  >
+    <view class="row">
+      <view class="check {{item.done?'on':''}}" data-id="{{item.id}}" bindtap="onToggle"></view>
+      <view class="body">
+        <view class="name">{{item.title}}</view>
+        <view class="meta">{{item.meta}}</view>
+      </view>
+      <view class="tag">短时</view>
+    </view>
+    <view class="ops">
+      <view class="link" wx:if="{{item.gapStatus!=='archived'}}" data-id="{{item.id}}" bindtap="onStartGap">开始填缝</view>
+      <view class="del" data-id="{{item.id}}" bindtap="onDelete">删除</view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{pending.length}}">待安排</view>
+  <view
+    class="item card tone-B {{item.done?'done':''}}"
+    wx:for="{{pending}}"
+    wx:key="id"
+  >
+    <view class="row">
+      <view class="check {{item.done?'on':''}}" data-id="{{item.id}}" bindtap="onToggle"></view>
+      <view class="body">
+        <view class="name">{{item.title}}</view>
+        <view class="meta">{{item.meta}}</view>
+      </view>
+      <view class="tag">择时</view>
+    </view>
+    <view class="del" data-id="{{item.id}}" bindtap="onDelete">删除</view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary suggest" disabled="{{!canSuggest}}" bindtap="onSuggest">
+      {{canSuggest ? '建议时段' : '今天都已定好时间'}}
+    </button>
+    <button class="btn-ghost calc" disabled>算算够不够</button>
+  </view>
+</view>

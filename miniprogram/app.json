@@ -1,15 +1,43 @@
 {
   "pages": [
-    "pages/home/home",
-    "pages/browse/browse",
-    "pages/focus/focus"
+    "pages/input/input",
+    "pages/timeline/timeline",
+    "pages/me/me",
+    "pages/suggest/suggest",
+    "pages/gap/gap"
   ],
   "window": {
     "navigationBarTitleText": "缝时",
-    "navigationBarBackgroundColor": "#EAF5EF",
+    "navigationBarBackgroundColor": "#DCE4F2",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#EEF6F1",
+    "backgroundColor": "#DCE4F2",
     "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6B7A90",
+    "selectedColor": "#3E7BE8",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/input/input",
+        "text": "录入",
+        "iconPath": "assets/tab-input.png",
+        "selectedIconPath": "assets/tab-input-on.png"
+      },
+      {
+        "pagePath": "pages/timeline/timeline",
+        "text": "时间表",
+        "iconPath": "assets/tab-timeline.png",
+        "selectedIconPath": "assets/tab-timeline-on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "assets/tab-me.png",
+        "selectedIconPath": "assets/tab-me-on.png"
+      }
+    ]
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"
