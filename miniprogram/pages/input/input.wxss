@@ -23,6 +23,59 @@
   margin-bottom: 24rpx;
 }
 
+.mode-row {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.mode {
+  padding: 10rpx 28rpx;
+  border-radius: 999rpx;
+  background: #f4f7fc;
+  color: #6b7a90;
+}
+
+.mode.on {
+  background: #111111;
+  color: #ffffff;
+}
+
+.voice-box,
+.type-box {
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.voice-btn {
+  width: 180rpx;
+  height: 180rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #111111;
+  color: #ffffff;
+  line-height: 180rpx;
+  font-weight: 600;
+}
+
+.voice-btn.live {
+  background: #3e7be8;
+}
+
+.parse {
+  display: inline-block;
+}
+
+.preview {
+  margin-bottom: 16rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  background: #e7effb;
+  color: #0b1f3a;
+  font-size: 24rpx;
+}
+
 .kind-row {
   display: flex;
   gap: 12rpx;

@@ -32,7 +32,7 @@
 
   <view class="card">
     <view class="row-title">语音优先录入</view>
-    <view class="sub">这一期录入仍使用打字，偏好会先保存</view>
+    <view class="sub">决定下次进入录入页时，默认用语音还是打字</view>
     <view class="pref">
       <view class="chip {{preferVoice?'on':''}}" data-voice="1" bindtap="onPrefer">语音</view>
       <view class="chip {{preferVoice?'':'on'}}" data-voice="0" bindtap="onPrefer">打字</view>
