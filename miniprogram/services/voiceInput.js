@@ -1,40 +1,16 @@
+// 同声传译插件暂未接入。入口保留，录音保持关闭。
+const VOICE_ENABLED = false
+
+function isVoiceEnabled() {
+  return VOICE_ENABLED
+}
+
 function getManager() {
-  try {
-    const plugin = requirePlugin('WechatSI')
-    return plugin.getRecordRecognitionManager()
-  } catch (e) {
-    return null
-  }
+  return null
 }
 
 function ensureRecordAuth() {
-  return new Promise((resolve) => {
-    const ask = () => {
-      wx.getSetting({
-        success(res) {
-          if (res.authSetting['scope.record']) {
-            resolve({ ok: true })
-            return
-          }
-          wx.authorize({
-            scope: 'scope.record',
-            success: () => resolve({ ok: true }),
-            fail: () => resolve({ ok: false, reason: 'denied' })
-          })
-        },
-        fail: () => resolve({ ok: false, reason: 'denied' })
-      })
-    }
-
-    if (typeof wx.requirePrivacyAuthorize === 'function') {
-      wx.requirePrivacyAuthorize({
-        success: ask,
-        fail: () => resolve({ ok: false, reason: 'denied' })
-      })
-      return
-    }
-    ask()
-  })
+  return Promise.resolve({ ok: false, reason: 'disabled' })
 }
 
-module.exports = { getManager, ensureRecordAuth }
+module.exports = { isVoiceEnabled, getManager, ensureRecordAuth }

@@ -16,12 +16,16 @@
 
     <view class="voice-box" wx:if="{{mode==='voice'}}">
       <view
-        class="voice-btn {{recording?'live':''}}"
-        bindtouchstart="onVoiceStart"
+        class="voice-btn {{voiceEnabled ? '' : 'off'}} {{recording?'live':''}}"
+        bindtap="onVoiceStart"
         bindtouchend="onVoiceEnd"
         bindtouchcancel="onVoiceEnd"
-      >{{recording ? '正在听' : '按住说话'}}</view>
-      <view class="tip">松开后转成文字，并判断事件类型</view>
+      >
+        <view class="mic"></view>
+        <view class="voice-label">{{recording ? '正在听' : '按住说话'}}</view>
+      </view>
+      <view class="tip">{{voiceEnabled ? '松开后转成文字，并判断事件类型' : '语音暂未开通，请先打字，再点「识别这句话」'}}</view>
+      <button class="btn-ghost parse" wx:if="{{!voiceEnabled}}" bindtap="onParseTyped">识别这句话</button>
     </view>
 
     <view class="type-box" wx:else>

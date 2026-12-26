@@ -1,7 +1,7 @@
 const { createEvent } = require('../../services/eventModel')
 const { validateEvent, findOverlap } = require('../../services/eventRules')
 const { parseUtterance } = require('../../services/parseUtterance')
-const { getManager, ensureRecordAuth } = require('../../services/voiceInput')
+const { isVoiceEnabled, getManager } = require('../../services/voiceInput')
 const { todayStr, formatDateLabel } = require('../../utils/time')
 
 function getStore() {
@@ -21,6 +21,7 @@ Page({
     dateLabel: '',
     kinds: KIND_OPTIONS,
     mode: 'voice',
+    voiceEnabled: false,
     recording: false,
     preview: '',
     form: {
@@ -36,6 +37,7 @@ Page({
   },
 
   onLoad() {
+    this.setData({ voiceEnabled: isVoiceEnabled() })
     this.initVoice()
   },
 
@@ -55,7 +57,7 @@ Page({
   },
 
   initVoice() {
-    const manager = getManager()
+    const manager = isVoiceEnabled() ? getManager() : null
     this.manager = manager
     if (!manager) return
     manager.onStart = () => {
@@ -98,21 +100,9 @@ Page({
     this.setData({ mode, recording: false })
   },
 
-  async onVoiceStart() {
-    if (this.data.mode !== 'voice' || this.data.recording) return
-    if (!this.manager) {
-      wx.showToast({ title: '语音插件不可用，请改用打字', icon: 'none' })
-      this.setData({ mode: 'type' })
-      return
-    }
-    const auth = await ensureRecordAuth()
-    if (!auth.ok) {
-      this.deniedOnce = true
-      this.setData({ mode: 'type' })
-      wx.showToast({ title: '未获得麦克风权限，已切换到打字', icon: 'none' })
-      return
-    }
-    this.manager.start({ duration: 30000, lang: 'zh_CN' })
+  onVoiceStart() {
+    if (this.data.mode !== 'voice') return
+    wx.showToast({ title: '语音暂未开通，请先打字', icon: 'none' })
   },
 
   onVoiceEnd() {

@@ -55,16 +55,53 @@
   border-radius: 50%;
   background: #111111;
   color: #ffffff;
-  line-height: 180rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   font-weight: 600;
+}
+
+.voice-btn.off {
+  background: #c5cedb;
+  color: #ffffff;
 }
 
 .voice-btn.live {
   background: #3e7be8;
 }
 
+.mic {
+  width: 28rpx;
+  height: 44rpx;
+  border-radius: 16rpx;
+  background: currentColor;
+  position: relative;
+}
+
+.mic::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -16rpx;
+  width: 36rpx;
+  height: 18rpx;
+  margin-left: -18rpx;
+  border: 4rpx solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 20rpx 20rpx;
+  box-sizing: border-box;
+}
+
+.voice-label {
+  margin-top: 22rpx;
+  font-size: 22rpx;
+  line-height: 1.2;
+}
+
 .parse {
   display: inline-block;
+  margin-top: 16rpx;
 }
 
 .preview {

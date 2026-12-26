@@ -1,4 +1,5 @@
 const { parseUtterance } = require('../miniprogram/services/parseUtterance')
+const { isVoiceEnabled, getManager } = require('../miniprogram/services/voiceInput')
 
 function assert(cond, message) {
   if (!cond) throw new Error(message)
@@ -27,5 +28,8 @@ assert(rest.kind === 'rest' && rest.startAt === '12:00' && rest.endAt === '13:00
 
 const unsure = parseUtterance('整理一下思路', day)
 assert(unsure.kind === 'B' && unsure.confident === false, 'unclear sentence defaults to B')
+
+assert(isVoiceEnabled() === false, 'voice stays closed until the plugin is added')
+assert(getManager() === null, 'microphone manager stays unavailable')
 
 console.log('voice parse checks passed')
